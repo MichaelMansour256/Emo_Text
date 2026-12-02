@@ -10,7 +10,7 @@ chaptered MP3s and an M4B audiobook.
 
 > **Status:** beta in development. It runs locally and the deployment is configured
 > ([DEPLOY.md](./DEPLOY.md)), but it is not live yet. See [Status and limits](#status-and-limits).
-> It began as a graduation project; that desktop app is kept as [legacy code](#legacy-desktop-app).
+> It began as a graduation project; see [Origins](#origins).
 
 ## What it does
 
@@ -101,8 +101,7 @@ Emo_Text/
 │   └── tests/
 ├── web/                Next.js app: library, player, line editor, billing
 ├── samples/            a sample book and the speaker-attribution test scenes
-├── docker-compose.yml  local stack: web, API, worker, Redis, Postgres
-└── *.py, tests/        the legacy desktop app
+└── docker-compose.yml  local stack: web, API, worker, Redis, Postgres
 ```
 
 | Document | Covers |
@@ -119,8 +118,7 @@ cd backend && pytest -q && ruff check .     # backend
 cd web && npm ci && npm run build           # web: type-check and build (from the repo root)
 ```
 
-CI is set up to run these, the legacy tests and both Docker builds on pull requests and on pushes
-to `main`.
+CI runs these and both Docker builds on pull requests and on pushes to `main`.
 
 ## Status and limits
 
@@ -136,20 +134,13 @@ to `main`.
 
 Only upload books you own or have permission to use.
 
-## Legacy desktop app
+## Origins
 
-The Python files in the repo root are the original graduation project: a Tkinter app
-(`add_image_gui.py`) that extracts text from a PDF or image, labels its emotion with BERT and
-reads it with gTTS, plus an experimental TensorFlow 1.x voice-conversion GAN that ships without
-weights. None of it is used by the service, and it is no longer developed.
-
-Its dependencies are in the root `requirements.txt`. Background on that code:
-[CODE_REVIEW.md](./CODE_REVIEW.md), [TECH_STACK.md](./TECH_STACK.md),
-[MODERNIZATION_ROADMAP.md](./MODERNIZATION_ROADMAP.md),
-[MODERN_ARCHITECTURE.md](./MODERN_ARCHITECTURE.md),
-[IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md),
-[PHASE_1_IMPLEMENTATION_REPORT.md](./PHASE_1_IMPLEMENTATION_REPORT.md) and
-[MISSING_ASSETS.md](./MISSING_ASSETS.md).
+Emo_Text started as a graduation project: a Tkinter desktop app that extracted text from a PDF
+or image, labelled its emotion with BERT and read it with gTTS, plus an experimental
+voice-conversion GAN. That code and its design documents have been removed from the repo; the
+last version that has them is
+[e09da94](https://github.com/MichaelMansour256/Emo_Text/tree/e09da94edf0e5637158be982a135bc6ec289ecd0).
 
 ## Contributing
 

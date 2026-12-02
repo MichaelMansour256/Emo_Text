@@ -148,7 +148,7 @@ class ClaudeDirector(Director):
     name = "claude"
 
     def __init__(self, model: str, effort: str = "medium", cache_dir: str | Path | None = None,
-                 client=None, window_chars: int = WINDOW_CHARS):
+                 client=None, window_chars: int = WINDOW_CHARS, api_key: str | None = None):
         self.model = model
         self.effort = effort
         self.window_chars = window_chars
@@ -157,7 +157,10 @@ class ClaudeDirector(Director):
             import anthropic
 
             try:
-                client = anthropic.Anthropic(max_retries=4)
+                # An explicit key (from settings, so .env works); otherwise the SDK looks
+                # in the environment and the `ant auth login` profile.
+                kwargs = {"api_key": api_key} if api_key else {}
+                client = anthropic.Anthropic(max_retries=4, **kwargs)
             except anthropic.AnthropicError as exc:
                 raise DirectorError(
                     "No Anthropic credentials: set ANTHROPIC_API_KEY or run `ant auth login`"

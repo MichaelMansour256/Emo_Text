@@ -4,8 +4,8 @@
 the **best-sounding, most expressive AI audiobooks**: multi-voice, emotion-directed,
 chapterised, and ready to publish.
 
-This plan supersedes Phase 3–4 of `IMPLEMENTATION_PLAN.md` for the online product. The
-graduation-project code stays in the repo as the academic artifact (moved to `legacy/`).
+This plan replaced the prototype's earlier planning documents. The graduation-project code
+has since been removed from the repo; it remains in git history (see the README's Origins).
 
 ---
 
@@ -182,7 +182,8 @@ with **one hosted API + one self-hosted model**, and pick by blind listening tes
 - [x] GitHub Actions: backend tests + ruff (3.11/3.12), legacy tests, Docker image build.
 - [x] Untracked the personal CV files (`1.pdf`, `1.txt`), `__pycache__`, `.idea`, test logs.
       They remain in git history; rewrite history if they must disappear from GitHub entirely.
-- [ ] Not done yet: moving the prototype into `legacy/`; Compose stack not yet run locally.
+- [x] The prototype was later removed instead of moved into `legacy/` (still in git history).
+- [ ] Not done yet: Compose stack not yet run locally.
 
 ### Second sprint — Director (see `backend/README.md` → Director and cast)
 - [x] Dialogue split from narration at paragraph level; each quotation has an id.

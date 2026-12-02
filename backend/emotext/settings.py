@@ -25,7 +25,9 @@ class Settings(BaseSettings):
     openai_transcribe_model: str = "gpt-4o-mini-transcribe"
 
     # Who decides speakers and emotions: none | heuristic | claude.
-    # The Claude client reads ANTHROPIC_API_KEY or an `ant auth login` profile itself.
+    # The Claude Director uses ANTHROPIC_API_KEY (environment or .env); without it the client
+    # falls back to an `ant auth login` profile.
+    anthropic_api_key: str | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
     director: str = "heuristic"
     director_model: str = "claude-opus-5-5"
     director_effort: str = "medium"
