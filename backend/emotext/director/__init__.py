@@ -25,5 +25,6 @@ def get_director(
     if name == "claude":
         from emotext.director.claude import ClaudeDirector
 
-        return ClaudeDirector(settings.director_model, settings.director_effort, cache_dir)
+        return ClaudeDirector(settings.director_model, settings.director_effort, cache_dir,
+                              api_key=settings.anthropic_api_key)
     raise DirectorError(f"Unknown director '{name}'. Choose one of: {', '.join(DIRECTORS)}")

@@ -185,3 +185,14 @@ def test_places_named_mid_sentence_do_not_become_characters():
     roster = Roster()
     HeuristicDirector().direct(ch, roster)
     assert [c.name for c in roster] == ["Mara"]
+
+
+def test_claude_director_uses_key_from_settings(tmp_path, monkeypatch):
+    # A key in .env reaches the Claude client, not only one in the process environment.
+    from emotext.settings import Settings
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text("ANTHROPIC_API_KEY=sk-ant-from-dotenv\n", encoding="utf-8")
+    director = get_director("claude", settings=Settings())
+    assert director.client.api_key == "sk-ant-from-dotenv"
